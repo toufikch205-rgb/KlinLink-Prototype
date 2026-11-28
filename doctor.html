@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlinLink | واجهة الطبيب</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo">KlinLink<span>طبيب</span></div>
+  <nav><button onclick="location.href='index.html'">تطبيق المريض</button>
+  <button onclick="location.href='clinic.html'">لوحة العيادة</button></nav>
+</div></header>
+<main>
+  <div class="hero"><div>
+    <h1>مرحباً <span id="docHello"></span></h1>
+    <p>جدولك ليوم <b id="todayStr"></b> · الملخصات تصلك قبل دخول المريض لتوفير 5-10 دقائق في كل كشف.</p>
+  </div></div>
+  <div id="schedule"></div>
+  <div id="workArea"></div>
+</main>
+<script src="js/core.js"></script>
+<script src="js/doctor.js"></script>
+</body>
+</html>
