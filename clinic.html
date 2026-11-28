@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlinLink | لوحة العيادة</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo">KlinLink<span>عيادة</span></div>
+  <nav><button onclick="location.href='index.html'">تطبيق المريض</button>
+  <button onclick="location.href='doctor.html'">واجهة الطبيب</button></nav>
+</div></header>
+<main>
+  <div id="stats" class="stat-cards"></div>
+  <h2 class="section-title">الطوابير المباشرة - اليوم</h2>
+  <div id="boards"></div>
+  <div class="alert alert-info" style="margin-top:20px">محاكاة Auto-Backfill: عند تسجيل "غياب"، يبحث النظام تلقائياً عن أقرب مرشح في قائمة الانتظار ويملأ الفراغ خلال دقائق بدل ضياع وقت الطبيب.</div>
+</main>
+<script src="js/core.js"></script>
+<script src="js/clinic.js"></script>
+</body>
+</html>
