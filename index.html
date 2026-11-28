@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlinLink | تطبيق المريض</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo">KlinLink<span>مريض</span></div>
+  <nav>
+    <button data-v="home" class="active" onclick="navShow('home')">الرئيسية</button>
+    <button data-v="triage" onclick="navShow('triage')">الفرز الذكي</button>
+    <button data-v="appts" onclick="navShow('appts')">مواعيدي والطابور</button>
+    <button data-v="family" onclick="navShow('family')">العائلة</button>
+  </nav>
+  <div class="demo-links">واجهات تجريبية: <a href="doctor.html">الطبيب</a> · <a href="clinic.html">العيادة</a></div>
+</div></header>
+<main>
+<section id="home" class="view active">
+  <div class="hero">
+    <div><h1>صباح الخير، على جدك حاب تكشف اليوم؟</h1>
+    <p>ابحث على طبيبك، احجز موعدك، وشوف دورك في الطابور من تلفونك - بلا ازدحام وبلا استنزاف.</p></div>
+  </div>
+  <input type="text" id="searchDoc" placeholder="ابحث بالتخصص أو اسم الطبيب..." oninput="renderDocs()" style="margin-bottom:16px">
+  <div id="docsGrid" class="grid"></div>
+</section>
+<section id="triage" class="view">
+  <h2 class="section-title">الفرز الطبي الذكي - قبل ما تحجز</h2>
+  <div class="card" style="max-width:640px">
+    <div class="steps" id="tsteps">
+      <div class="step on">1. الأعراض</div><div class="step">2. التفاصيل</div><div class="step">3. النتيجة</div>
+    </div>
+    <div id="triageBody"></div>
+  </div>
+</section>
+<section id="appts" class="view">
+  <h2 class="section-title">مواعيدي</h2>
+  <div id="apptList"></div>
+  <h2 class="section-title">الطابور الحي - اليوم</h2>
+  <div id="queueLive"></div>
+</section>
+<section id="family" class="view">
+  <h2 class="section-title">حساب العائلة والوصي الصحي</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>أضف فرد عائلة</h3>
+      <label>الاسم</label><input id="famName" placeholder="مثال: الوالد">
+      <label>صلة القرابة</label>
+      <select id="famRel"><option>الوالد/الوالدة</option><option>الابن/الابنة</option><option>الزوج/الزوجة</option><option>أخ/أخت</option></select>
+      <button class="btn btn-p" style="margin-top:14px" onclick="addFamily()">إضافة</button>
+    </div>
+    <div class="card"><h3>أفراد العائلة</h3><div id="famList"></div></div>
+  </div>
+</section>
+</main>
+<div class="footer-note">KlinLink - نموذج أولي تجريبي · البيانات محفوظة محلياً في المتصفح فقط</div>
+<div class="modal-back" id="bookModal">
+  <div class="modal">
+    <h3>تأكيد الحجز</h3>
+    <div id="bookDoc"></div>
+    <label>التاريخ</label><input type="date" id="bDate">
+    <label>التوقيت</label><select id="bSlot"></select>
+    <label>الحجز عن</label><select id="bFor"></select>
+    <label>وصف موجز للأعراض (اختياري)</label>
+    <textarea id="bSym" placeholder="مثال: صداع منذ يومين..."></textarea>
+    <div class="sum-box" id="bSum"></div>
+    <div style="display:flex; gap:10px">
+      <button class="btn btn-p" onclick="confirmBooking()">تأكيد الحجز</button>
+      <button class="btn btn-s" onclick="closeBook()">إلغاء</button>
+    </div>
+  </div>
+</div>
+<script src="js/core.js"></script>
+<script src="js/patient.js"></script>
+</body>
+</html>
